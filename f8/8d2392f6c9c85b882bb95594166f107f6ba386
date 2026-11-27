@@ -1,0 +1,39 @@
+.gitignore
+  s_3f96b24853566e::t_3f4c4e8e8ce8f7 1-6
+LICENSE
+  s_3f96b24853566e::t_76618bd0cf2e44 1-21
+README.md
+  s_3f96b24853566e::t_b194ee7c931cc7 1-292
+assets/icon.svg
+  s_3f96b24853566e::t_02cdcfba7b252b 1-3
+mcp.json
+  s_3f96b24853566e::t_247c5ebf737fe9 1-18
+plugin.json
+  s_3f96b24853566e::t_1f273ec05f9d58 1-23
+skills/adaptlypost/SKILL.md
+  s_3f96b24853566e::t_bdb1e914b9ece0 1-484
+skills/adaptlypost/references/analytics.md
+  s_3f96b24853566e::t_400d7400b10f1e 1-58
+skills/adaptlypost/references/inbox.md
+  s_3f96b24853566e::t_d97fdeb63e8da8 1-87
+skills/adaptlypost/references/media.md
+  s_3f96b24853566e::t_ca2eca22590bc3 1-107
+skills/adaptlypost/references/recurring.md
+  s_3f96b24853566e::t_f25aedfd179cae 1-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f88d2392f6c9c85b882bb95594166f107f6ba386",
+  "prompts": {},
+  "sessions": {
+    "s_3f96b24853566e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6333ea93-14c4-4661-870b-da2d0b4baed5",
+        "model": "unknown"
+      },
+      "human_author": "Taras Shynkarenko <taras.shinkarenko@gmail.com>"
+    }
+  }
+}
