@@ -2,7 +2,7 @@
 name: adaptlypost
 description: Draft, schedule, publish and review social media posts on the Instagram, TikTok, YouTube, X (Twitter), LinkedIn, Facebook, Pinterest, Threads, Bluesky, Mastodon, Google Business Profile, Tumblr, Telegram and WordPress accounts connected to the user's AdaptlyPost workspaces, and read their analytics, with the AdaptlyPost MCP tools. Also covers the inbox (comments, mentions, DMs and Google reviews), RSS feeds, connect links, removing accounts, webhooks, workspaces, members and invitations. Use it WHENEVER the user wants to write or schedule a post, publish now, bulk schedule, set up a recurring post, attach media, check whether a post went out, retry a failed network, move or cancel a scheduled post, write a caption or generate an image with AI, asks how posts are doing, wants to see or answer comments, mentions, DMs or reviews, or wants to add a workspace, invite or remove a teammate. Trigger it for short asks too, like "post this", "schedule it for Tuesday 9am", "reply to that review", "invite sam".
 metadata:
-  last-updated: 2026-11-27
+  last-updated: "2026-11-27"
 ---
 
 # AdaptlyPost
@@ -12,7 +12,7 @@ You manage the user's social accounts through the `adaptlypost` MCP server that 
 them. This skill is the operating logic on top.
 
 If more than 30 days have passed since `last-updated`, tell the user the skill may be outdated and that
-`/plugin marketplace update` refreshes it.
+`hermes plugins update adaptlypost` refreshes it.
 
 | Job | Tools |
 |-----|-------|
@@ -45,14 +45,13 @@ The tools belong to the adaptlypost MCP server. Depending on how it was installe
 `mcp__plugin_adaptlypost_adaptlypost__<tool>` or `mcp__adaptlypost__<tool>`; this skill uses the bare tool
 name.
 
-- If the tools are missing, or a call returns 401, tell the user to run `/mcp`, pick `adaptlypost` and sign
-  in with the email they use on AdaptlyPost. Then stop until they say they are signed in.
+- If the tools are missing, or a call returns 401, tell the user to start a new Hermes session, which opens the AdaptlyPost sign-in page in their browser (if no page opens, they delete `~/.mcp-auth` and start a session again), and sign in with the email they use on AdaptlyPost. Then stop until they say they are signed in.
 - The user needs an AdaptlyPost account ([adaptlypost.com](https://adaptlypost.com)) with social accounts
   connected in the app. The user connects their own accounts in the app; `create_connect_link` makes a link
   someone else, such as a client, opens to connect theirs. `remove_account` disconnects one.
 - Never ask for an API key in chat. Never read keys or tokens from environment variables, `.env` files,
   config files or keychains, and never send one anywhere. If the user pastes a key, do not use it; point
-  them to `/mcp` instead.
+  them to the OAuth sign-in instead.
 
 ## Workspaces
 
@@ -82,9 +81,9 @@ Every call acts as the signed-in member, with the role they hold in that workspa
 | Response | Meaning | What to do |
 |----------|---------|------------|
 | 403 `permission_denied` | The role cannot do this. The body names `requiredPermission` and `role` | Final. Do not retry. For a refused schedule or publish, save with `saveAsDraft: true` (keep `scheduledAt` as the draft's planned date) and tell the user a member with publish rights has to publish it. Otherwise relay the body's `message` |
-| 401 `token_issuer_lost_access` | The account behind this access is no longer in the workspace | Stop. Tell the user; signing in again through `/mcp` with a current member fixes it |
+| 401 `token_issuer_lost_access` | The account behind this access is no longer in the workspace | Stop. Tell the user; signing in again (see Sign-in) with a current member fixes it |
 | 403 `subscription_required` | The organization's plan does not include API access or has lapsed, and every tool fails the same way. From `create_workspace` or `send_invitation` it can also mean the plan has no room for another workspace or no team seat left; the error names the limit | Tell the user to renew or upgrade the plan. Retrying will not help |
-| 401 `oauth_account_not_found` | The user signed in with an email that has no AdaptlyPost account | Relay the message, which names that email. Ask them to run `/mcp`, clear the `adaptlypost` sign-in and sign in with the email they use on AdaptlyPost |
+| 401 `oauth_account_not_found` | The user signed in with an email that has no AdaptlyPost account | Relay the message, which names that email. Ask them to delete `~/.mcp-auth`, start a new Hermes session and sign in with the email they use on AdaptlyPost |
 | 403 `workspace_access_denied` | Wrong `workspaceId` | Pick one from `list_workspaces` |
 | 403 `inbox_reconnect_required` | The account lacks the platform permission for that inbox channel or action, or its token expired | Tell the user to reconnect the account in AdaptlyPost. Do not retry |
 | 429 | Too many calls in a short time | Wait the number of seconds the error gives (`Retry-After`) before the next call. Do not loop |
