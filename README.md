@@ -94,7 +94,7 @@ An operation outside the role answers 403 with `code: permission_denied`. The sk
 
 ## Tools
 
-97 tools. Analytics cover Facebook, Instagram, Threads, TikTok, Pinterest, Bluesky, LinkedIn, YouTube, X and Google Business Profile. Google Business Profile reports location impressions only, with no per-post numbers. Mastodon, Telegram, Tumblr, WordPress and Reddit have no analytics. Connecting an account imports its posts from the last 180 days. The upload box also calls `get_upload_ticket` once per file; that tool is hidden from the model.
+98 tools. Analytics cover Facebook, Instagram, Threads, TikTok, Pinterest, Bluesky, LinkedIn, YouTube, X and Google Business Profile. Google Business Profile reports location impressions only, with no per-post numbers. Mastodon, Telegram, Tumblr, WordPress and Reddit have no analytics. Connecting an account imports its posts from the last 180 days. The upload box also calls `get_upload_ticket` once per file; that tool is hidden from the model.
 
 ### Workspaces and accounts
 
@@ -249,6 +249,7 @@ The inbox holds comments on the account's posts (Facebook, Instagram, Threads, Y
 | `refine_caption` | Rewrite an existing caption from an instruction, or continue a partial one; 2 AI credits | Yes |
 | `generate_image` | Start an image generation and get a `jobId`; 2 credits standard, 4 premium | Yes |
 | `get_image_job` | Poll an image job until `completed` (with a public `imageUrl`) or `failed` | No |
+| `list_studio_images` | List the image studio sessions the member already made, each with its public image URLs, to post them | No |
 
 ## Roles, permissions and safety
 
