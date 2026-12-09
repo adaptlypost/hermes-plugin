@@ -1,0 +1,25 @@
+README.md
+  s_60071b492e8d85::t_1674188f45c720 198-200
+plugin.json
+  s_60071b492e8d85::t_f700b86a756254 4
+skills/adaptlypost/SKILL.md
+  s_60071b492e8d85::t_792d717bdcfe53 5
+skills/adaptlypost/references/analytics.md
+  s_60071b492e8d85::t_abbb254e9c666a 51-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ef53cb2f809ab24f9898a87f12b2c51320496832",
+  "prompts": {},
+  "sessions": {
+    "s_60071b492e8d85": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cb51ef7-6738-4f44-a165-e01228d829dc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
