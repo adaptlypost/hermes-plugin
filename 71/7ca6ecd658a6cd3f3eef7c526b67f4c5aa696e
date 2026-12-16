@@ -1,0 +1,23 @@
+README.md
+  s_609d18f27504f7::t_d15dab24513c5a 82,132,295
+plugin.json
+  s_609d18f27504f7::t_0f8769378b2afe 4
+skills/adaptlypost/SKILL.md
+  s_609d18f27504f7::t_d5a05df2f2e1b1 25,201-208,210-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "717ca6ecd658a6cd3f3eef7c526b67f4c5aa696e",
+  "prompts": {},
+  "sessions": {
+    "s_609d18f27504f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4a59d7a-e77e-486e-8654-245d576ee42f",
+        "model": "unknown"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
