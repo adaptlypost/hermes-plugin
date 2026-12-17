@@ -1,0 +1,19 @@
+plugin.json
+  s_e9c1641e69752c::t_de288dde9e2b85 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8943a394dc4f2fc5919fb96efe495ffbd757d1b5",
+  "prompts": {},
+  "sessions": {
+    "s_e9c1641e69752c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "911172bc-7f4b-473c-8e15-43ec5744d4d9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
