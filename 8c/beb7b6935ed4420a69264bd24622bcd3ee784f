@@ -1,0 +1,23 @@
+plugin.json
+  s_0a5295bc18ccfb::t_d2b26f0d41b48f 4
+skills/adaptlypost/SKILL.md
+  s_0a5295bc18ccfb::t_56d26e734df994 5
+skills/adaptlypost/references/analytics.md
+  s_0a5295bc18ccfb::t_46d84f63627a4b 22,39-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8cbeb7b6935ed4420a69264bd24622bcd3ee784f",
+  "prompts": {},
+  "sessions": {
+    "s_0a5295bc18ccfb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8f054121-e1f1-447a-9eac-c0761b6f9f6e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
