@@ -2,7 +2,7 @@
 name: adaptlypost
 description: Draft, schedule, publish and review social media posts on Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Pinterest, Threads, Bluesky, Mastodon, Google Business Profile, Tumblr, Telegram, WordPress, Reddit and Snapchat accounts connected to the user's AdaptlyPost workspaces, and read their analytics, with the AdaptlyPost MCP tools. Also covers the inbox (comments, mentions, DMs and Google reviews), RSS feeds, posting queues, manual posts, connect links, moving and removing accounts, webhooks, workspaces, members and invitations. Use it WHENEVER the user wants to write or schedule a post, bulk schedule, set up a recurring post, attach media, check whether a post went out, retry a failed network, move or cancel a scheduled post, write a caption or generate an image with AI, asks how posts are doing, wants to see or answer comments, DMs or reviews, or wants to add a workspace, invite or remove a teammate. Trigger it for short asks too, like "post this", "schedule it for Tuesday 9am", "reply to that review".
 metadata:
-  last-updated: "2026-12-18"
+  last-updated: "2026-12-22"
 ---
 
 # AdaptlyPost
@@ -105,7 +105,8 @@ Every call acts as the signed-in member, with the role they hold in that workspa
    Skip accounts whose `status` is `unauthorized` and tell the user to reconnect them in the app.
 2. **Draft.** Keep to each network's length in characters: Snapchat Spotlight 160, X 280, Bluesky 300, Threads 500, Mastodon 500,
    Pinterest 500, Google Business Profile 1,500, Instagram 2,200, TikTok 2,200 (4,000 on a photo post), LinkedIn 3,000, Telegram 4,096,
-   YouTube 5,000, Facebook 63,206, WordPress 100,000. Use
+   YouTube 5,000, Facebook 63,206, WordPress 100,000. On X an emoji or a Chinese, Japanese or Korean
+   character counts as 2, and a link kept clickable with `twitterKeepLinks` as 23. Use
    `platformTexts` when one network needs a shorter or different version. For anything unusual (several
    networks, media, stories, carousels), call `validate_post` with the same input first: it lists every
    problem per account and creates nothing. Save with `create_post` and `saveAsDraft: true`; a draft is
@@ -239,6 +240,12 @@ If the user already approved a new post word for word, you can call `create_post
   `youtubeConfigs`. When the video is not in English, set `youtubeConfigs.defaultAudioLanguage` to the
   spoken language as a tag such as `pt-BR` or `es-419`, so YouTube does not treat it as English; `null`
   clears a saved value. It does not turn off YouTube's automatic dubbing.
+- **YouTube captions**: to give a video subtitles, upload an `.srt` or `.vtt` file (max 10 MB) the way you
+  upload media, then send its `publicUrl` as `youtubeConfigs.captionUrl` with `youtubeConfigs.captionLanguage`
+  (a tag such as `en` or `pt-BR`), never in `mediaUrls`. One without the other is a 400, and
+  `captionUrl: null` removes a saved caption. The file goes up right after the video,
+  `scheduleOnYouTube` included. If YouTube refuses it, the video stays live without captions: `get_post`
+  shows `youtubeCaptionStatus` (`PENDING`, `ADDED` or `FAILED`) and `youtubeCaptionError`.
 - **YouTube scheduled on YouTube**: `youtubeConfigs.scheduleOnYouTube: true` uploads the video 48 hours
   before `scheduledAt` (at once when `scheduledAt` is closer), as a private video that YouTube itself makes public at `scheduledAt`. Offer it when
   the user wants to run a Test & Compare (thumbnail or title A/B test) in YouTube Studio before launch.
@@ -345,7 +352,7 @@ Each of these is a list with one entry per platform, and works on `create_post`,
 the stored ones.
 
 - **First comments** (`firstComments: [{ platform, text, delayMinutes?, mediaUrls? }]`) go up under the post from the same account
-  within about a minute of it publishing (about two minutes on YouTube). LinkedIn (1,250 characters), X (280),
+  within about a minute of it publishing (about two minutes on YouTube). LinkedIn (1,250 characters), X (280, counted as in step 2),
   Threads (500), Bluesky (300), Mastodon (500), YouTube (10,000), Facebook (8,000) and Instagram (2,200) only,
   not on stories or private or made-for-kids YouTube videos. `delayMinutes` (an integer from 0 to 10080, 7 days)
   is how many minutes after the platform publishes to post the comment, and the comment then goes out within
