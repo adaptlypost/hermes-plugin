@@ -1,0 +1,27 @@
+README.md
+  s_62f9c7f82e1af2::t_d7437aa5bd8025 3,85,101,147,283,306-308,316
+plugin.json
+  s_62f9c7f82e1af2::t_54d8fb9a95b8c1 4-5
+skills/adaptlypost/SKILL.md
+  s_62f9c7f82e1af2::t_353d22f8f8591d 3,103,107,180,331-340,351-353,420,513,615
+skills/adaptlypost/references/analytics.md
+  s_62f9c7f82e1af2::t_d39913d3105aef 37
+skills/adaptlypost/references/media.md
+  s_62f9c7f82e1af2::t_f118f104a9c6f9 102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "67587672a22d0bba1f50bcaaa46718ae3133fa7d",
+  "prompts": {},
+  "sessions": {
+    "s_62f9c7f82e1af2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc1540b1-81bd-4692-8da7-7daa1e50ecbf",
+        "model": "unknown"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
